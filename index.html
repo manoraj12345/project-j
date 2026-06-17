@@ -1,0 +1,1705 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveMart - Used Cars</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<style>
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+background:#111;
+color:white;
+}
+
+.navbar ul{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+}
+
+.hero{
+height:80vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70')
+center/cover;
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+}
+
+.hero button{
+padding:12px 25px;
+margin-top:20px;
+border:none;
+background:#ff6600;
+color:white;
+cursor:pointer;
+}
+
+.search-section{
+padding:30px;
+text-align:center;
+}
+
+.search-section input{
+width:70%;
+padding:12px;
+font-size:18px;
+}
+
+.cars-container{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.car-card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.car-card:hover{
+transform:translateY(-10px);
+}
+
+.car-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.car-info{
+padding:15px;
+}
+
+.car-info h3{
+margin-bottom:10px;
+}
+
+.car-info button{
+margin-top:10px;
+padding:10px 20px;
+background:#111;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.contact{
+padding:50px;
+background:white;
+}
+
+.contact form{
+display:flex;
+flex-direction:column;
+gap:15px;
+max-width:500px;
+margin:auto;
+}
+
+.contact input,
+.contact textarea{
+padding:12px;
+}
+
+.contact button{
+padding:12px;
+background:#ff6600;
+color:white;
+border:none;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    padding:60px 40px;
+    background:#fff;
+}
+
+.stat-box{
+    text-align:center;
+    padding:30px;
+    border-radius:10px;
+    background:#f8f8f8;
+    transition:0.3s;
+}
+
+.stat-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.stat-box h2{
+    font-size:40px;
+    color:#ff6600;
+    margin-bottom:10px;
+}
+
+.stat-box p{
+    font-size:18px;
+    color:#555;
+}
+
+
+.brands{
+    padding:80px 20px;
+    background:#f5f5f5;
+    text-align:center;
+    overflow:hidden;
+}
+
+.brands h2{
+    font-size:35px;
+    margin-bottom:40px;
+}
+
+.brand-slider{
+    width:100%;
+    overflow:hidden;
+}
+
+.brand-track{
+    display:flex;
+    width:max-content;
+    animation:slide 20s linear infinite;
+}
+
+.brand{
+    min-width:180px;
+    margin:0 15px;
+    padding:30px;
+    background:#fff;
+    border-radius:10px;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+@keyframes slide{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-50%);
+    }
+}
+
+
+.featured-cars{
+    padding:80px 20px;
+    background:#fff;
+    text-align:center;
+}
+
+.featured-cars h2{
+    font-size:35px;
+    margin-bottom:30px;
+}
+
+.slider{
+    position:relative;
+    max-width:900px;
+    margin:auto;
+    overflow:hidden;
+}
+
+.slide{
+    display:none;
+}
+
+.slide.active{
+    display:block;
+}
+
+.slide img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.slide h3{
+    margin-top:15px;
+    font-size:28px;
+}
+
+.slide p{
+    color:#ff6600;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.prev,
+.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:#111;
+    color:#fff;
+    border:none;
+    padding:15px;
+    cursor:pointer;
+    font-size:24px;
+    border-radius:50%;
+}
+
+.prev{
+    left:20px;
+}
+
+.next{
+    right:20px;
+}
+
+.prev:hover,
+.next:hover{
+    background:#ff6600;
+}
+
+.why-us{
+    padding:80px 40px;
+    background:#f8f9fa;
+    text-align:center;
+}
+
+.why-us h2{
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.feature-box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    transition:0.4s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 25px rgba(0,0,0,0.15);
+}
+
+.icon{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.feature-box h3{
+    margin-bottom:15px;
+    color:#222;
+}
+
+.feature-box p{
+    color:#666;
+    line-height:1.6;
+}
+
+.testimonials{
+    padding:80px 40px;
+    background:#fff;
+    text-align:center;
+}
+
+.testimonials h2{
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.testimonial-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.testimonial-card{
+    background:#f8f9fa;
+    padding:30px;
+    border-radius:15px;
+    transition:0.4s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.testimonial-card:hover{
+    transform:translateY(-10px);
+}
+
+.testimonial-card img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+.stars{
+    color:gold;
+    font-size:20px;
+    margin:10px 0;
+}
+
+.testimonial-card p{
+    color:#666;
+    line-height:1.7;
+}
+
+.emi-section{
+    padding:80px 20px;
+    background:#f8f9fa;
+    text-align:center;
+}
+
+.emi-section h2{
+    font-size:40px;
+    margin-bottom:30px;
+}
+
+.emi-box{
+    max-width:500px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.emi-box input{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.emi-box button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#ff6600;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.emi-box button:hover{
+    background:#e65c00;
+}
+
+#emiResult{
+    margin-top:20px;
+    color:#222;
+}
+
+
+
+.compare-section{
+    padding:80px 20px;
+    background:#fff;
+    text-align:center;
+}
+
+.compare-section h2{
+    font-size:40px;
+    margin-bottom:30px;
+}
+
+.compare-container{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.compare-container select,
+.compare-container button{
+    padding:12px;
+    min-width:200px;
+}
+
+.compare-container button{
+    background:#ff6600;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+#compareTable{
+    width:90%;
+    margin:auto;
+    border-collapse:collapse;
+}
+
+#compareTable th,
+#compareTable td{
+    border:1px solid #ddd;
+    padding:15px;
+}
+
+#compareTable th{
+    background:#111;
+    color:white;
+}
+
+.test-drive{
+    text-align:center;
+    padding:80px 20px;
+    background:#111;
+    color:white;
+}
+
+.test-drive h2{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.test-drive button{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    background:#ff6600;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.7);
+    z-index:999;
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:500px;
+    margin:100px auto;
+    padding:30px;
+    border-radius:15px;
+    position:relative;
+}
+
+.modal-content input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+}
+
+.modal-content button{
+    width:100%;
+    padding:12px;
+    background:#ff6600;
+    color:white;
+    border:none;
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:15px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+
+.dashboard{
+    padding:80px 30px;
+    background:#f4f6f9;
+}
+
+.dashboard h2{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+}
+
+.dashboard-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.dashboard-card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-10px);
+}
+
+.dashboard-card h3{
+    margin-bottom:15px;
+}
+
+.dashboard-card span{
+    font-size:32px;
+    font-weight:bold;
+    color:#ff6600;
+}
+
+
+.recent-bookings{
+    padding:80px 30px;
+    background:white;
+}
+
+.recent-bookings h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.recent-bookings table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.recent-bookings th,
+.recent-bookings td{
+    border:1px solid #ddd;
+    padding:15px;
+    text-align:center;
+}
+
+.recent-bookings th{
+    background:#111;
+    color:white;
+}
+
+
+
+.auth-section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+    135deg,#111,#333);
+}
+
+.auth-container{
+    width:100%;
+    max-width:450px;
+}
+
+.form-box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.form-box h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.form-box input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.form-box button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#ff6600;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#toggleText{
+    text-align:center;
+    margin-top:20px;
+}
+
+#toggleBtn{
+    color:#ff6600;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+
+.footer{
+    background:#111;
+    color:white;
+    padding-top:60px;
+}
+
+.footer-container{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding-bottom:40px;
+}
+
+.footer-box h2,
+.footer-box h3{
+    margin-bottom:20px;
+    color:#ff6600;
+}
+
+.footer-box p{
+    line-height:1.8;
+    color:#ccc;
+}
+
+.footer-box ul{
+    list-style:none;
+}
+
+.footer-box ul li{
+    margin-bottom:12px;
+}
+
+.footer-box ul li a{
+    text-decoration:none;
+    color:#ccc;
+    transition:0.3s;
+}
+
+.footer-box ul li a:hover{
+    color:#ff6600;
+    padding-left:5px;
+}
+
+.footer-bottom{
+    text-align:center;
+    border-top:1px solid #333;
+    padding:20px;
+    color:#aaa;
+}
+
+.footer-box{
+    transition:0.4s;
+}
+
+.footer-box:hover{
+    transform:translateY(-5px);
+}
+</style>
+<body>
+
+
+
+
+<header>
+<nav class="navbar">
+<h2>DriveMart</h2>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Cars</a></li>
+<li><a href="#">Brands</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+<h1>Find Your Dream Used Car</h1>
+<p>Best Quality Pre-Owned Vehicles</p>
+<button id="exploreBtn">Explore Cars</button>
+</div>
+</header>
+
+<section class="search-section">
+<input type="text" id="searchInput"
+placeholder="Search Cars...">
+</section>
+
+<section class="cars-container" id="carsContainer">
+</section>
+
+<section class="contact">
+<h2>Contact Us</h2>
+
+<form>
+<input type="text" placeholder="Name">
+<input type="email" placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button>Send</button>
+</form>
+</section>
+
+
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h2>5000+</h2>
+        <p>Cars Sold</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>3000+</h2>
+        <p>Happy Customers</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>100+</h2>
+        <p>Car Brands</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>15+</h2>
+        <p>Years Experience</p>
+    </div>
+
+</section>
+
+<section class="brands">
+
+    <h2>Popular Car Brands</h2>
+
+    <div class="brand-slider">
+
+        <div class="brand-track">
+
+            <div class="brand">Toyota</div>
+            <div class="brand">Honda</div>
+            <div class="brand">Hyundai</div>
+            <div class="brand">BMW</div>
+            <div class="brand">Audi</div>
+            <div class="brand">Mercedes</div>
+            <div class="brand">Kia</div>
+            <div class="brand">Mahindra</div>
+
+            <!-- Duplicate -->
+            <div class="brand">Toyota</div>
+            <div class="brand">Honda</div>
+            <div class="brand">Hyundai</div>
+            <div class="brand">BMW</div>
+            <div class="brand">Audi</div>
+            <div class="brand">Mercedes</div>
+            <div class="brand">Kia</div>
+            <div class="brand">Mahindra</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="featured-cars">
+
+    <h2>Featured Cars</h2>
+
+    <div class="slider">
+
+        <button class="prev">&#10094;</button>
+
+        <div class="slides">
+
+            <div class="slide active">
+                <img src="https://images.pexels.com/photos/36886635/pexels-photo-36886635.jpeg" alt="">
+                <h3>Toyota Fortuner</h3>
+                <p>₹18 Lakh</p>
+            </div>
+
+            <div class="slide">
+                <img src="https://images.pexels.com/photos/18218673/pexels-photo-18218673.jpeg" alt="">
+                <h3>Hyundai Creta</h3>
+                <p>₹10 Lakh</p>
+            </div>
+
+            <div class="slide">
+                <img src="https://images.pexels.com/photos/33150537/pexels-photo-33150537.jpeg" alt="">
+                <h3>Honda City</h3>
+                <p>₹8 Lakh</p>
+            </div>
+
+        </div>
+
+        <button class="next">&#10095;</button>
+
+    </div>
+
+</section>
+
+
+
+<section class="why-us">
+
+    <h2>Why Choose DriveMart?</h2>
+
+    <div class="features">
+
+        <div class="feature-box">
+            <div class="icon">🔍</div>
+            <h3>200 Point Inspection</h3>
+            <p>Every car undergoes a complete quality inspection.</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon">✅</div>
+            <h3>Certified Vehicles</h3>
+            <p>Verified documents and genuine ownership records.</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon">💳</div>
+            <h3>Easy EMI</h3>
+            <p>Flexible finance and EMI options available.</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon">🚚</div>
+            <h3>Doorstep Delivery</h3>
+            <p>Get your dream car delivered to your home.</p>
+        </div>
+ 
+
+    </div>
+
+</section>
+
+
+<section class="testimonials">
+
+    <h2>What Our Customers Say</h2>
+
+    <div class="testimonial-container">
+
+        <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="">
+            <h3>Arun Kumar</h3>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+                Bought my Hyundai Creta from DriveMart.
+                Smooth process and excellent support.
+            </p>
+        </div>
+
+        <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="">
+            <h3>Priya Sharma</h3>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+                Best place to buy certified used cars.
+                Highly recommended.
+            </p>
+        </div>
+
+        <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/men/3.jpg" alt="">
+            <h3>Rahul Verma</h3>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+                Easy EMI process and doorstep delivery.
+                Amazing experience.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="emi-section">
+
+    <h2>EMI Calculator</h2>
+
+    <div class="emi-box">
+
+        <input type="number" id="carPrice"
+        placeholder="Car Price">
+
+        <input type="number" id="downPayment"
+        placeholder="Down Payment">
+
+        <input type="number" id="interestRate"
+        placeholder="Interest Rate (%)">
+
+        <input type="number" id="loanYears"
+        placeholder="Loan Years">
+
+        <button onclick="calculateEMI()">
+            Calculate EMI
+        </button>
+
+        <h3 id="emiResult">
+            Monthly EMI: ₹0
+        </h3>
+
+    </div>
+
+</section>
+
+
+<section class="compare-section">
+
+    <h2>Compare Cars</h2>
+
+    <div class="compare-container">
+
+        <select id="car1">
+            <option value="">Select Car 1</option>
+            <option value="fortuner">Toyota Fortuner</option>
+            <option value="creta">Hyundai Creta</option>
+            <option value="city">Honda City</option>
+        </select>
+
+        <select id="car2">
+            <option value="">Select Car 2</option>
+            <option value="fortuner">Toyota Fortuner</option>
+            <option value="creta">Hyundai Creta</option>
+            <option value="city">Honda City</option>
+        </select>
+
+        <button onclick="compareCars()">
+            Compare
+        </button>
+
+    </div>
+
+    <table id="compareTable">
+
+        <tr>
+            <th>Feature</th>
+            <th>Car 1</th>
+            <th>Car 2</th>
+        </tr>
+
+    </table>
+
+
+    <section class="test-drive">
+
+    <h2>Book a Test Drive</h2>
+
+    <p>
+        Experience your dream car before buying.
+    </p>
+
+    <button id="openModal">
+        Book Now
+    </button>
+
+</section>
+
+<div class="modal" id="bookingModal">
+
+    <div class="modal-content">
+
+        <span class="close">&times;</span>
+
+        <h2>Test Drive Booking</h2>
+
+        <form id="bookingForm">
+
+            <input
+            type="text"
+            id="name"
+            placeholder="Your Name"
+            required>
+
+            <input
+            type="tel"
+            id="phone"
+            placeholder="Phone Number"
+            required>
+
+            <input
+            type="date"
+            id="date"
+            required>
+
+            <button type="submit">
+                Confirm Booking
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<section class="dashboard">
+
+    <h2>Admin Dashboard</h2>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <h3>Total Cars</h3>
+            <span>1,250</span>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Customers</h3>
+            <span>5,480</span>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Bookings</h3>
+            <span>850</span>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Revenue</h3>
+            <span>₹8.5 Cr</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="recent-bookings">
+
+    <h2>Recent Bookings</h2>
+
+    <table>
+
+        <tr>
+            <th>Customer</th>
+            <th>Car</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Arun</td>
+            <td>Hyundai Creta</td>
+            <td>15-06-2026</td>
+            <td>Confirmed</td>
+        </tr>
+
+        <tr>
+            <td>Ajay</td>
+            <td>Honda City</td>
+            <td>14-06-2026</td>
+            <td>Pending</td>
+        </tr>
+
+        <tr>
+            <td>Rahul</td>
+            <td>Toyota Fortuner</td>
+            <td>13-06-2026</td>
+            <td>Delivered</td>
+        </tr>
+
+    </table>
+
+</section>
+
+<section class="auth-section">
+
+    <div class="auth-container">
+
+        <div class="form-box">
+
+            <h2 id="formTitle">Login</h2>
+
+            <form id="authForm">
+
+                <input
+                type="email"
+                id="email"
+                placeholder="Email Address"
+                required>
+
+                <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required>
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="toggleText">
+                Don't have an account?
+                <span id="toggleBtn">Sign Up</span>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h2>DriveMart</h2>
+            <p>
+                Find the best certified used cars at affordable prices.
+                Trusted by thousands of happy customers.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Cars</a></li>
+                <li><a href="#">Brands</a></li>
+                <li><a href="#">EMI Calculator</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Top Brands</h3>
+            <ul>
+                <li>Toyota</li>
+                <li>Hyundai</li>
+                <li>Honda</li>
+                <li>BMW</li>
+                <li>Audi</li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+            <p>📍 Coimbatore, Tamil Nadu</p>
+            <p>📞 +91 9345662026</p>
+            <p>✉ support@drivemart.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 DriveMart Used Cars. All Rights Reserved.
+        </p>
+    </div>
+
+</footer>
+<script>
+    const cars = [
+{
+name:"Toyota Fortuner",
+price:"₹18 Lakh",
+image:"https://images.pexels.com/photos/32340203/pexels-photo-32340203.jpeg"
+},
+{
+name:"Hyundai Creta",
+price:"₹10 Lakh",
+image:"https://images.pexels.com/photos/27629970/pexels-photo-27629970.jpeg"
+},
+{
+name:"Honda City",
+price:"₹8 Lakh",
+image:"https://images.pexels.com/photos/25637367/pexels-photo-25637367.jpeg"
+},
+{
+name:"BMW X5",
+price:"₹35 Lakh",
+image:"https://images.pexels.com/photos/7762720/pexels-photo-7762720.jpeg"
+},
+];
+
+const container =
+document.getElementById("carsContainer");
+
+function displayCars(data){
+
+container.innerHTML="";
+
+data.forEach(car=>{
+
+container.innerHTML += `
+<div class="car-card">
+
+<img src="${car.image}" alt="">
+
+<div class="car-info">
+
+<h3>${car.name}</h3>
+
+<p>${car.price}</p>
+
+<button onclick="showDetails('${car.name}')">
+View Details
+</button>
+
+</div>
+
+</div>
+`;
+
+});
+
+}
+
+displayCars(cars);
+
+function showDetails(name){
+alert("Details for " + name);
+}
+
+const searchInput =
+document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup",()=>{
+
+const value =
+searchInput.value.toLowerCase();
+
+const filtered =
+cars.filter(car=>
+car.name.toLowerCase().includes(value)
+);
+
+displayCars(filtered);
+
+});
+
+document.getElementById("exploreBtn")
+.addEventListener("click",()=>{
+
+window.scrollTo({
+top:700,
+behavior:"smooth"
+});
+
+});
+
+
+
+const counters = document.querySelectorAll(".stat-box h2");
+
+counters.forEach(counter => {
+
+    let start = 0;
+    let end = parseInt(counter.innerText);
+
+    let speed = end / 100;
+
+    const updateCounter = () => {
+
+        start += speed;
+
+        if(start < end){
+            counter.innerText = Math.floor(start) + "+";
+            requestAnimationFrame(updateCounter);
+        }else{
+            counter.innerText = end + "+";
+        }
+
+    };
+
+    updateCounter();
+
+});
+
+
+const track = document.querySelector(".brand-track");
+
+track.addEventListener("mouseenter", () => {
+    track.style.animationPlayState = "paused";
+});
+
+track.addEventListener("mouseleave", () => {
+    track.style.animationPlayState = "running";
+});
+
+
+const slides = document.querySelectorAll(".slide");
+const nextBtn = document.querySelector(".next");
+const prevBtn = document.querySelector(".prev");
+
+let index = 0;
+
+function showSlide(i){
+
+    slides.forEach(slide=>{
+        slide.classList.remove("active");
+    });
+
+    slides[i].classList.add("active");
+}
+
+nextBtn.addEventListener("click",()=>{
+
+    index++;
+
+    if(index >= slides.length){
+        index = 0;
+    }
+
+    showSlide(index);
+});
+
+prevBtn.addEventListener("click",()=>{
+
+    index--;
+
+    if(index < 0){
+        index = slides.length - 1;
+    }
+
+    showSlide(index);
+});
+
+setInterval(()=>{
+
+    index++;
+
+    if(index >= slides.length){
+        index = 0;
+    }
+
+    showSlide(index);
+
+},5000);
+
+const featureBoxes = document.querySelectorAll(".feature-box");
+
+window.addEventListener("scroll", () => {
+
+    featureBoxes.forEach(box => {
+
+        const position = box.getBoundingClientRect().top;
+        const screen = window.innerHeight;
+
+        if(position < screen - 100){
+            box.style.opacity = "1";
+            box.style.transform = "translateY(0)";
+        }
+
+    });
+
+});
+
+const testimonialCards =
+document.querySelectorAll(".testimonial-card");
+
+let testimonialIndex = 0;
+
+setInterval(() => {
+
+    testimonialCards.forEach(card => {
+        card.style.border = "none";
+    });
+
+    testimonialCards[testimonialIndex]
+    .style.border = "3px solid #ff6600";
+
+    testimonialIndex++;
+
+    if(testimonialIndex >= testimonialCards.length){
+        testimonialIndex = 0;
+    }
+
+},2000);
+
+
+
+function calculateEMI(){
+
+    let price =
+    Number(document.getElementById("carPrice").value);
+
+    let down =
+    Number(document.getElementById("downPayment").value);
+
+    let rate =
+    Number(document.getElementById("interestRate").value);
+
+    let years =
+    Number(document.getElementById("loanYears").value);
+
+    let loanAmount = price - down;
+
+    let monthlyRate = rate / 12 / 100;
+
+    let months = years * 12;
+
+    let emi =
+    (loanAmount * monthlyRate *
+    Math.pow(1 + monthlyRate, months))
+    /
+    (Math.pow(1 + monthlyRate, months) - 1);
+
+    document.getElementById("emiResult")
+    .innerHTML =
+    "Monthly EMI: ₹" + emi.toFixed(0);
+}
+
+const compareData = {
+
+fortuner:{
+price:"₹18 Lakh",
+mileage:"12 km/l",
+fuel:"Diesel",
+engine:"2755cc"
+},
+
+creta:{
+price:"₹10 Lakh",
+mileage:"18 km/l",
+fuel:"Petrol",
+engine:"1497cc"
+},
+
+city:{
+price:"₹8 Lakh",
+mileage:"17 km/l",
+fuel:"Petrol",
+engine:"1498cc"
+}
+
+};
+
+function compareCars(){
+
+let car1 =
+document.getElementById("car1").value;
+
+let car2 =
+document.getElementById("car2").value;
+
+if(!car1 || !car2){
+alert("Select both cars");
+return;
+}
+
+let table =
+document.getElementById("compareTable");
+
+table.innerHTML = `
+
+<tr>
+<th>Feature</th>
+<th>${car1.toUpperCase()}</th>
+<th>${car2.toUpperCase()}</th>
+</tr>
+
+<tr>
+<td>Price</td>
+<td>${compareData[car1].price}</td>
+<td>${compareData[car2].price}</td>
+</tr>
+
+<tr>
+<td>Mileage</td>
+<td>${compareData[car1].mileage}</td>
+<td>${compareData[car2].mileage}</td>
+</tr>
+
+<tr>
+<td>Fuel</td>
+<td>${compareData[car1].fuel}</td>
+<td>${compareData[car2].fuel}</td>
+</tr>
+
+<tr>
+<td>Engine</td>
+<td>${compareData[car1].engine}</td>
+<td>${compareData[car2].engine}</td>
+</tr>
+
+`;
+
+}
+
+
+const modal =
+document.getElementById("bookingModal");
+
+const openBtn =
+document.getElementById("openModal");
+
+const closeBtn =
+document.querySelector(".close");
+
+openBtn.addEventListener("click",()=>{
+
+    modal.style.display = "block";
+
+});
+
+closeBtn.addEventListener("click",()=>{
+
+    modal.style.display = "none";
+
+});
+
+window.addEventListener("click",(e)=>{
+
+    if(e.target === modal){
+        modal.style.display = "none";
+    }
+
+});
+
+document.getElementById("bookingForm")
+.addEventListener("submit",(e)=>{
+
+    e.preventDefault();
+
+    alert(
+    "✅ Test Drive Booked Successfully!"
+    );
+
+    modal.style.display = "none";
+
+    e.target.reset();
+
+});
+
+const dashboardNumbers =
+document.querySelectorAll(".dashboard-card span");
+
+dashboardNumbers.forEach(number=>{
+
+    let start = 0;
+
+    let end =
+    parseInt(number.innerText.replace(/\D/g,""));
+
+    let speed = end / 100;
+
+    function update(){
+
+        start += speed;
+
+        if(start < end){
+
+            number.innerText =
+            Math.floor(start);
+
+            requestAnimationFrame(update);
+
+        }else{
+
+            number.innerText =
+            end.toLocaleString();
+
+        }
+
+    }
+
+    update();
+
+});
+
+
+
+const formTitle =
+document.getElementById("formTitle");
+
+const authForm =
+document.getElementById("authForm");
+
+const toggleBtn =
+document.getElementById("toggleBtn");
+
+let signupMode = false;
+
+toggleBtn.addEventListener("click",()=>{
+
+    signupMode = !signupMode;
+
+    if(signupMode){
+
+        formTitle.innerText = "Sign Up";
+
+        authForm.innerHTML = `
+
+        <input
+        type="text"
+        placeholder="Full Name"
+        required>
+
+        <input
+        type="email"
+        placeholder="Email"
+        required>
+
+        <input
+        type="password"
+        placeholder="Password"
+        required>
+
+        <button type="submit">
+        Create Account
+        </button>
+
+        `;
+
+        document.getElementById("toggleText")
+        .innerHTML =
+        `Already have an account?
+        <span id="toggleBtn">
+        Login
+        </span>`;
+
+    }else{
+
+        location.reload();
+
+    }
+
+});
+</script>
+</body>
+</html>
